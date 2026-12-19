@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>client</title>
+    <style>
+      /* Give the Figma screens more room on wider displays. */
+      @media (min-width: 576px) {
+        .expense-screen { zoom: 1.2; }
+      }
+
+      @media (min-width: 768px) {
+        .expense-screen { zoom: 1.4; }
+      }
+
+      @media (min-width: 992px) {
+        .expense-screen { zoom: 1.6; }
+      }
+
+      @media (min-width: 1200px) {
+        .expense-screen { zoom: 1.75; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

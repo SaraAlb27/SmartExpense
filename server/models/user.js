@@ -1,0 +1,54 @@
+
+import mongoose from "mongoose";
+
+const userSchema = new mongoose.Schema({
+  name: {
+    type: String,
+    required: true,
+    trim: true
+  },
+
+  email: {
+    type: String,
+    required: true,
+    unique: true,
+    lowercase: true,
+    trim: true
+  },
+
+  password: {
+    type: String,
+    required: true
+  },
+
+  role: {
+    type: String,
+    enum: ["user", "admin"],
+    default: "user"
+  },
+
+  gender: {
+    type: String,
+    enum: ["Female", "Male", ""],
+    default: ""
+  },
+
+  profileImage: {
+    type: String,
+    default: ""
+  },
+
+  resetCode: {
+    type: String,
+    default: null
+  },
+
+  resetCodeExpires: {
+    type: Date,
+    default: null
+  }
+});
+
+const User = mongoose.model("User", userSchema);
+
+export default User;

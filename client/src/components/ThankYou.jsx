@@ -1,0 +1,57 @@
+import { useNavigate } from "react-router-dom";
+import logo from "../assets/logo.png";
+
+export default function ThankYou() {
+  const navigate = useNavigate();
+
+  return (
+    <div
+      className="container-fluid min-vh-100 d-flex justify-content-center align-items-center"
+      style={{
+        backgroundColor: "#D8B5E8",
+        color: "#5D365C",
+        fontFamily: "Georgia, serif",
+        textAlign: "center",
+      }}
+    >
+      <div>
+        <img
+          src={logo}
+          alt="Smart Expense Logo"
+          width="130"
+          style={{ marginBottom: "20px" }}
+        />
+
+        <h1 style={{ fontWeight: "bold" }}>Thank You!</h1>
+
+        <h4 className="mt-3">Thank you for using Smart Expense</h4>
+
+        <p className="mt-3" style={{ fontSize: "15px", lineHeight: "1.8" }}>
+          Manage your expenses, control your budget,
+          <br />
+          and make smarter financial decisions.
+        </p>
+
+        <h5 className="mt-4">Smart Expense – Your Money, Your Control.</h5>
+
+        <button
+          onClick={() => navigate("/Home")}
+          className="btn mt-4"
+          style={{
+            backgroundColor: "#5D365C",
+            color: "white",
+            padding: "10px 30px",
+            borderRadius: "10px",
+            fontFamily: "Georgia, serif",
+          }}
+        >
+          Back to Home
+        </button>
+
+        <p className="mt-5" style={{ fontSize: "12px" }}>
+          © 2026 Smart Expense. All Rights Reserved.
+        </p>
+      </div>
+    </div>
+  );
+}
