@@ -1,4 +1,4 @@
-
+import API_URL from "../api.js";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import logo from "../assets/logo.png";
@@ -39,14 +39,14 @@ export default function Plan() {
         }
 
         const [expensesResponse, budgetResponse] = await Promise.all([
-          fetch("http://localhost:3002/allExpenses", {
+          fetch(`${API_URL}/allExpenses`, {
             headers: {
               Authorization: "Bearer " + token
             }
           }),
 
           fetch(
-  `http://localhost:3002/getBudget/${currentMonth}`,
+  `${API_URL}/getBudget/${currentMonth}`,
   {
     headers: {
       Authorization: `Bearer ${localStorage.getItem("token")}`,

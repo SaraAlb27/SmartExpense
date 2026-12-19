@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import logo from "../assets/logo.png";
+import API_URL from "../api.js";
 
 export default function MyExpenses() {
   const navigate = useNavigate();
@@ -31,7 +32,7 @@ export default function MyExpenses() {
         return;
       }
 
-      const response = await fetch("http://localhost:3002/allExpenses", {
+      const response = await fetch(`${API_URL}/allExpenses`, {
         headers: {
           Authorization: "Bearer " + token,
         },
@@ -144,7 +145,7 @@ export default function MyExpenses() {
 
     try {
       const response = await fetch(
-        `http://localhost:3002/updateExpense/${editingId}`,
+        `${API_URL}/updateExpense/${editingId}`,
         {
           method: "PUT",
           headers: {
@@ -187,7 +188,7 @@ export default function MyExpenses() {
 
       try {
         const response = await fetch(
-          `http://localhost:3002/deleteExpense/${id}`,
+          `${API_URL}/deleteExpense/${id}`,
           {
             method: "DELETE",
             headers: {

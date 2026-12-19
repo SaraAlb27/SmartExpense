@@ -1,4 +1,4 @@
-
+import API_URL from "../api.js";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -36,7 +36,7 @@ export default function Admin() {
 
         // Fetch Users
         const usersResponse = await fetch(
-          "http://localhost:3002/admin/users",
+          `${API_URL}/admin/users`,
           { headers }
         );
 
@@ -49,7 +49,7 @@ export default function Admin() {
 
         // Fetch Expenses
         const expensesResponse = await fetch(
-          "http://localhost:3002/admin/expenses",
+          `${API_URL}/admin/expenses`,
           { headers }
         );
 
@@ -62,7 +62,7 @@ export default function Admin() {
 
         // Fetch Budgets
         const budgetsResponse = await fetch(
-          "http://localhost:3002/admin/budgets",
+          `${API_URL}/admin/budgets`,
           { headers }
         );
 
@@ -114,7 +114,7 @@ const addUser = async (e) => {
 
   try {
     const response = await fetch(
-      "http://localhost:3002/admin/users",
+      `${API_URL}/admin/users`,
       {
         method: "POST",
         headers: {
@@ -165,7 +165,7 @@ const editUser = async (user) => {
 
   try {
     const response = await fetch(
-      `http://localhost:3002/admin/users/${user._id}`,
+      `${API_URL}/admin/users/${user._id}`,
       {
         method: "PUT",
         headers: {
@@ -208,7 +208,7 @@ const deleteUser = async (id) => {
 
   try {
     const response = await fetch(
-      `http://localhost:3002/admin/users/${id}`,
+      `${API_URL}/admin/users/${id}`,
       {
         method: "DELETE",
         headers: {
@@ -275,7 +275,7 @@ const addExpense = async (e) => {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-            "http://localhost:3002/admin/expenses",
+            `${API_URL}/admin/expenses`,
             {
                 method: "POST",
                 headers: {
@@ -339,7 +339,7 @@ const addExpense = async (e) => {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-            `http://localhost:3002/admin/expenses/${expense._id}`,
+            `${API_URL}/admin/expenses/${expense._id}`,
             {
                 method: "PUT",
                 headers: {
@@ -381,7 +381,7 @@ const addExpense = async (e) => {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-            `http://localhost:3002/admin/expenses/${id}`,
+            `${API_URL}/admin/expenses/${id}`,
             {
                 method: "DELETE",
                 headers: {
@@ -438,7 +438,7 @@ const editBudget = async (user) => {
 
   try {
     const response = await fetch(
-      "http://localhost:3002/admin/budgets",
+      `${API_URL}/admin/budgets`,
       {
         method: "PUT",
         headers: {
@@ -460,7 +460,7 @@ const editBudget = async (user) => {
     }
 
     const budgetsResponse = await fetch(
-      "http://localhost:3002/admin/budgets",
+      `${API_URL}/admin/budgets`,
       {
         headers: {
           Authorization: "Bearer " + token,

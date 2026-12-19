@@ -1,4 +1,4 @@
-
+import API_URL from "../api.js";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
@@ -129,7 +129,7 @@ export default function Profile() {
 
     try {
       const response = await fetch(
-        `http://localhost:3002/updateProfile/${userId}`,
+        `${API_URL}/updateProfile/${userId}`,
         {
           method: "PUT",
           headers: {

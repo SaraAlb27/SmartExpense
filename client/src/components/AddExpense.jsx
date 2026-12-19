@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import logo from "../assets/logo.png";
-
+import API_URL from "../api.js";
 export default function AddExpense() {
   const navigate = useNavigate();
 
@@ -169,7 +169,7 @@ export default function AddExpense() {
     };
 
     try {
-      const response = await fetch("http://localhost:3002/addExpense", {
+      const response = await fetch(`${API_URL}/addExpense`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -187,7 +187,7 @@ export default function AddExpense() {
       // Create Notification
       try {
         const notificationResponse = await fetch(
-          "http://localhost:3002/addNotification",
+          `${API_URL}/addNotification`,
           {
             method: "POST",
             headers: {

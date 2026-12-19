@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import logo from "../assets/logo.png";
+import API_URL from "../api.js";
 
 export default function SpendingReports() {
   const navigate = useNavigate();
@@ -28,7 +29,7 @@ export default function SpendingReports() {
       try {
         setError("");
 
-        const response = await fetch("http://localhost:3002/allExpenses", {
+        const response = await fetch(`${API_URL}/allExpenses`, {
           headers: {
             Authorization: "Bearer " + token,
           },

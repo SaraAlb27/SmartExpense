@@ -1,4 +1,4 @@
-
+import API_URL from "../api.js";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import logo from "../assets/logo.png";
@@ -44,13 +44,13 @@ useEffect(() => {
       setError("");
 
       const [budgetResponse, expensesResponse] = await Promise.all([
-        fetch(`http://localhost:3002/getBudget/${month}`, {
+        fetch(`${API_URL}/getBudget/${month}`, {
           headers: {
             Authorization: "Bearer " + token,
           },
         }),
 
-        fetch("http://localhost:3002/allExpenses", {
+        fetch(`${API_URL}/allExpenses`, {
           headers: {
             Authorization: "Bearer " + token,
           },
@@ -130,7 +130,7 @@ const handleSave = async () => {
   setSaving(true);
 
   try {
-    const response = await fetch("http://localhost:3002/saveBudget", {
+    const response = await fetch(`${API_URL}/saveBudget`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -154,7 +154,7 @@ const handleSave = async () => {
     // Create notification
     try {
       const notificationResponse = await fetch(
-        "http://localhost:3002/addNotification",
+        `${API_URL}/addNotification`,
         {
           method: "POST",
           headers: {

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import logo from "../assets/logo.png";
+import API_URL from "../api.js";
 
 export default function Notifications() {
   const navigate = useNavigate();
@@ -26,7 +27,7 @@ export default function Notifications() {
       }
 
       try {
-        const res = await fetch("http://localhost:3002/notifications", {
+        const res = await fetch(`${API_URL}/notifications`, {
           headers: {
             Authorization: "Bearer " + token,
           },
@@ -64,7 +65,7 @@ export default function Notifications() {
     }
 
     try {
-      const res = await fetch("http://localhost:3002/notifications/read", {
+      const res = await fetch(`${API_URL}/notifications/read`, {
         method: "PUT",
         headers: {
           Authorization: "Bearer " + token,

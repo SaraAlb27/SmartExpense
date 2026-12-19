@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import logo from "../assets/logo.png";
+import API_URL from "../api.js";
 
 export default function ResetPassword() {
   const navigate = useNavigate();
@@ -37,7 +38,7 @@ export default function ResetPassword() {
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:3002/resetPassword", {
+      const response = await fetch(`${API_URL}/resetPassword`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
