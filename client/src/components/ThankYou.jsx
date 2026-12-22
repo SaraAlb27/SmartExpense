@@ -1,5 +1,4 @@
 import { useNavigate } from "react-router-dom";
-import logo from "../assets/logo.png";
 
 export default function ThankYou() {
   const navigate = useNavigate();
@@ -15,12 +14,22 @@ export default function ThankYou() {
       }}
     >
       <div>
-        <img
-          src={logo}
-          alt="Smart Expense Logo"
-          width="130"
-          style={{ marginBottom: "20px" }}
-        />
+        <div
+          style={{
+            width: "100px",
+            height: "100px",
+            borderRadius: "50%",
+            backgroundColor: "white",
+            color: "#84618B",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: "55px",
+            margin: "0 auto 20px",
+          }}
+        >
+          👤
+        </div>
 
         <h1 style={{ fontWeight: "bold" }}>Thank You!</h1>
 

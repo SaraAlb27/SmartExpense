@@ -1,15 +1,12 @@
 import API_URL from "../api.js";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import logo from "../assets/logo.png";
 import { useSelector } from "react-redux";
 
 export default function Plan() {
   const navigate = useNavigate();
 
-  const currentUser = useSelector(
-    (state) => state.user.currentUser
-  );
+  const currentUser = useSelector((state) => state.user.currentUser);
 
   const [budget, setBudget] = useState(0);
   const [expenses, setExpenses] = useState([]);
@@ -41,18 +38,15 @@ export default function Plan() {
         const [expensesResponse, budgetResponse] = await Promise.all([
           fetch(`${API_URL}/allExpenses`, {
             headers: {
-              Authorization: "Bearer " + token
-            }
+              Authorization: "Bearer " + token,
+            },
           }),
 
-          fetch(
-  `${API_URL}/getBudget/${currentMonth}`,
-  {
-    headers: {
-      Authorization: `Bearer ${localStorage.getItem("token")}`,
-    },
-  }
-)
+          fetch(`${API_URL}/getBudget/${currentMonth}`, {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem("token")}`,
+            },
+          }),
         ]);
 
         if (!expensesResponse.ok || !budgetResponse.ok) {
@@ -69,7 +63,6 @@ export default function Plan() {
         setExpenses(expensesData);
         setBudget(Number(budgetData?.amount || 0));
         setError("");
-
       } catch (err) {
         console.log(err);
         setError("Unable to load expenses");
@@ -86,42 +79,31 @@ export default function Plan() {
     weekday: "long",
     day: "numeric",
     month: "long",
-    year: "numeric"
+    year: "numeric",
   });
 
   const currentMonth =
-    today.getFullYear() +
-    "-" +
-    String(today.getMonth() + 1).padStart(2, "0");
+    today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0");
 
   // Current month expenses
   const monthlyExpenses = expenses.filter(
-    (item) =>
-      item.date &&
-      item.date.slice(0, 7) === currentMonth
+    (item) => item.date && item.date.slice(0, 7) === currentMonth,
   );
 
   // Calculate total spent
   const spent = monthlyExpenses.reduce(
     (total, item) => total + Number(item.amount),
-    0
+    0,
   );
 
   // Calculate remaining amount
   const remaining = budget - spent;
 
   // Calculate percentage
-  const percentage = budget > 0
-    ? (spent / budget) * 100
-    : 0;
+  const percentage = budget > 0 ? (spent / budget) * 100 : 0;
 
   // Expense categories
-  const categories = [
-    "Food",
-    "Transport",
-    "Shopping",
-    "Bills"
-  ];
+  const categories = ["Food", "Transport", "Shopping", "Bills"];
 
   return (
     <div
@@ -129,14 +111,13 @@ export default function Plan() {
       style={{
         backgroundColor: "#CFB4E7",
         color: "#5D365C",
-        fontFamily: "Georgia, serif"
+        fontFamily: "Georgia, serif",
       }}
     >
       <div
         className="container d-flex flex-column expense-screen"
         style={{ maxWidth: 420, minHeight: 512 }}
       >
-
         {/* Logo and Settings */}
         <div className="d-flex justify-content-between align-items-center mb-2">
           <div
@@ -144,18 +125,27 @@ export default function Plan() {
             onClick={() => navigate("/Profile")}
             style={{ cursor: "pointer" }}
           >
-            <img
-              src={logo}
-              alt="SmartExpense"
-              width="27"
-              className="rounded"
-            />
+            <span
+              style={{
+                width: "27px",
+                height: "27px",
+                borderRadius: "50%",
+                backgroundColor: "white",
+                color: "#84618B",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: "17px",
+              }}
+            >
+              👤
+            </span>
 
             <span
               className="fw-bold"
               style={{
                 fontSize: "13px",
-                color: "#352339"
+                color: "#352339",
               }}
             >
               SMARTEXPENSE
@@ -166,7 +156,7 @@ export default function Plan() {
             onClick={() => navigate("/Setting")}
             style={{
               fontSize: "22px",
-              cursor: "pointer"
+              cursor: "pointer",
             }}
           >
             ⚙
@@ -174,26 +164,17 @@ export default function Plan() {
         </div>
 
         {/* Current Date */}
-        <p
-          className="text-center mb-4"
-          style={{ fontSize: "13px" }}
-        >
+        <p className="text-center mb-4" style={{ fontSize: "13px" }}>
           {fullDate}
         </p>
 
         {/* Welcome Message */}
         <div className="mt-3 mb-3">
-          <h2
-            className="mb-2"
-            style={{ fontSize: "22px", paddingLeft: 28 }}
-          >
+          <h2 className="mb-2" style={{ fontSize: "22px", paddingLeft: 28 }}>
             Hello, {currentUser?.name || "User"}!
           </h2>
 
-          <p
-            className="mb-0"
-            style={{ fontSize: "13px" }}
-          >
+          <p className="mb-0" style={{ fontSize: "13px" }}>
             Here's your financial snapshot.
           </p>
         </div>
@@ -208,21 +189,15 @@ export default function Plan() {
             borderRadius: "17px",
             padding: "9px 18px",
             lineHeight: 1.3,
-            minHeight: 97
+            minHeight: 97,
           }}
         >
-          <h5
-            className="text-center mb-2"
-            style={{ fontSize: "15px" }}
-          >
+          <h5 className="text-center mb-2" style={{ fontSize: "15px" }}>
             Monthly Budget
           </h5>
 
           {/* Budget Amount */}
-          <p
-            className="mb-0"
-            style={{ fontSize: "11px" }}
-          >
+          <p className="mb-0" style={{ fontSize: "11px" }}>
             OMR {budget.toFixed(3)}
           </p>
 
@@ -231,13 +206,9 @@ export default function Plan() {
             className="d-flex justify-content-between"
             style={{ fontSize: "11px" }}
           >
-            <span>
-              Spent: OMR {spent.toFixed(3)}
-            </span>
+            <span>Spent: OMR {spent.toFixed(3)}</span>
 
-            <span>
-              {percentage.toFixed(0)}%
-            </span>
+            <span>{percentage.toFixed(0)}%</span>
           </div>
 
           {/* Budget Progress */}
@@ -246,14 +217,14 @@ export default function Plan() {
             style={{
               width: "92%",
               height: "13px",
-              backgroundColor: "#5D365C"
+              backgroundColor: "#5D365C",
             }}
           >
             <div
               className="progress-bar rounded-pill"
               style={{
                 width: Math.min(percentage, 100) + "%",
-                backgroundColor: "#FAEFEF"
+                backgroundColor: "#FAEFEF",
               }}
             />
           </div>
@@ -265,27 +236,20 @@ export default function Plan() {
           >
             <span>Remaining</span>
 
-            <span>
-              OMR {remaining.toFixed(3)}
-            </span>
+            <span>OMR {remaining.toFixed(3)}</span>
           </div>
         </div>
 
         {/* Quick Actions */}
-        <div
-          className="mx-auto mt-2"
-          style={{ width: "90%", maxWidth: 350 }}
-        >
+        <div className="mx-auto mt-2" style={{ width: "90%", maxWidth: 350 }}>
           <div className="d-flex justify-content-between align-items-center mb-1">
-            <span style={{ fontSize: "11px" }}>
-              Quick Actions
-            </span>
+            <span style={{ fontSize: "11px" }}>Quick Actions</span>
 
             <span
               onClick={() => navigate("/MyExpenses")}
               style={{
                 fontSize: "11px",
-                cursor: "pointer"
+                cursor: "pointer",
               }}
             >
               See all
@@ -294,7 +258,6 @@ export default function Plan() {
 
           {/* Action Buttons */}
           <div className="d-flex justify-content-between">
-
             {/* Add Expense Button */}
             <button
               type="button"
@@ -307,21 +270,19 @@ export default function Plan() {
                 fontFamily: "Georgia, serif",
                 minHeight: 42,
                 borderRadius: "26px",
-                padding: "3px"
+                padding: "3px",
               }}
             >
               <span
                 style={{
                   fontSize: "18px",
-                  lineHeight: "18px"
+                  lineHeight: "18px",
                 }}
               >
                 +
               </span>
 
-              <span style={{ fontSize: "11px" }}>
-                Add Expense
-              </span>
+              <span style={{ fontSize: "11px" }}>Add Expense</span>
             </button>
 
             {/* View Reports Button */}
@@ -336,30 +297,25 @@ export default function Plan() {
                 fontFamily: "Georgia, serif",
                 minHeight: 42,
                 borderRadius: "26px",
-                padding: "3px"
+                padding: "3px",
               }}
             >
               <span
                 style={{
                   fontSize: "17px",
-                  lineHeight: "18px"
+                  lineHeight: "18px",
                 }}
               >
                 ◉
               </span>
 
-              <span style={{ fontSize: "11px" }}>
-                View Reports
-              </span>
+              <span style={{ fontSize: "11px" }}>View Reports</span>
             </button>
           </div>
         </div>
 
         {/* Spending by Category */}
-        <h6
-          className="text-center mt-2 mb-2"
-          style={{ fontSize: "13px" }}
-        >
+        <h6 className="text-center mt-2 mb-2" style={{ fontSize: "13px" }}>
           Spending by Category
         </h6>
 
@@ -372,24 +328,17 @@ export default function Plan() {
             minHeight: "88px",
             backgroundColor: "#5C355A",
             borderRadius: "17px",
-            padding: "14px 12px"
+            padding: "14px 12px",
           }}
         >
           {error ? (
-            <p className="text-center mb-0">
-              Unable to load expenses
-            </p>
+            <p className="text-center mb-0">Unable to load expenses</p>
           ) : (
             categories.map((category) => {
               // Calculate total for each category
               const total = monthlyExpenses
-                .filter(
-                  (item) => item.category === category
-                )
-                .reduce(
-                  (sum, item) => sum + Number(item.amount),
-                  0
-                );
+                .filter((item) => item.category === category)
+                .reduce((sum, item) => sum + Number(item.amount), 0);
 
               return (
                 <div
@@ -397,14 +346,12 @@ export default function Plan() {
                   className="d-flex justify-content-between"
                   style={{
                     fontSize: "11px",
-                    lineHeight: "18px"
+                    lineHeight: "18px",
                   }}
                 >
                   <span>• {category}</span>
 
-                  <span>
-                    OMR {total.toFixed(3)}
-                  </span>
+                  <span>OMR {total.toFixed(3)}</span>
                 </div>
               );
             })
@@ -444,7 +391,6 @@ export default function Plan() {
             Alerts
           </span>
         </div>
-
       </div>
     </div>
   );

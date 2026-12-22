@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import logo from "../assets/logo.png";
 import API_URL from "../api.js";
 export default function AddExpense() {
   const navigate = useNavigate();
@@ -186,21 +185,18 @@ export default function AddExpense() {
 
       // Create Notification
       try {
-        const notificationResponse = await fetch(
-          `${API_URL}/addNotification`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: "Bearer " + token,
-            },
-            body: JSON.stringify({
-              title: "Expense Added",
-              message: `${expenseName.trim()} - OMR ${Number(amount).toFixed(3)} was recorded.`,
-              type: "expense",
-            }),
+        const notificationResponse = await fetch(`${API_URL}/addNotification`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + token,
           },
-        );
+          body: JSON.stringify({
+            title: "Expense Added",
+            message: `${expenseName.trim()} - OMR ${Number(amount).toFixed(3)} was recorded.`,
+            type: "expense",
+          }),
+        });
 
         if (!notificationResponse.ok) {
           console.log("Could not create expense notification.");
@@ -244,17 +240,21 @@ export default function AddExpense() {
               cursor: "pointer",
             }}
           >
-            <img
-              src={logo}
-              alt="Smart Expense Logo"
-              width="27"
-              height="27"
-              className="rounded-circle"
+            <span
               style={{
-                objectFit: "contain",
+                width: 27,
+                height: 27,
+                borderRadius: "50%",
                 backgroundColor: "white",
+                color: "#84618B",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: 17,
               }}
-            />
+            >
+              👤
+            </span>
 
             <strong>SmartExpense</strong>
           </div>

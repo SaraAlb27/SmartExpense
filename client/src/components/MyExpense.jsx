@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import logo from "../assets/logo.png";
 import API_URL from "../api.js";
 
 export default function MyExpenses() {
@@ -144,17 +143,14 @@ export default function MyExpenses() {
     };
 
     try {
-      const response = await fetch(
-        `${API_URL}/updateExpense/${editingId}`,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: "Bearer " + token,
-          },
-          body: JSON.stringify(updatedExpense),
+      const response = await fetch(`${API_URL}/updateExpense/${editingId}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + token,
         },
-      );
+        body: JSON.stringify(updatedExpense),
+      });
 
       if (!response.ok) {
         throw new Error("Update failed");
@@ -187,15 +183,12 @@ export default function MyExpenses() {
       }
 
       try {
-        const response = await fetch(
-          `${API_URL}/deleteExpense/${id}`,
-          {
-            method: "DELETE",
-            headers: {
-              Authorization: "Bearer " + token,
-            },
+        const response = await fetch(`${API_URL}/deleteExpense/${id}`, {
+          method: "DELETE",
+          headers: {
+            Authorization: "Bearer " + token,
           },
-        );
+        });
 
         if (!response.ok) {
           throw new Error("Delete failed");
@@ -237,14 +230,23 @@ export default function MyExpenses() {
         {/* Logo and Settings */}
         <div className="d-flex justify-content-between align-items-center">
           <div className="d-flex align-items-center gap-1">
-            <img
-              src={logo}
-              alt="SmartExpense"
-              width="30"
-              className="rounded-circle"
+            <span
               onClick={() => navigate("/Profile")}
-              style={{ cursor: "pointer" }}
-            />
+              style={{
+                width: "30px",
+                height: "30px",
+                borderRadius: "50%",
+                backgroundColor: "white",
+                color: "#84618B",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: "18px",
+                cursor: "pointer",
+              }}
+            >
+              👤
+            </span>
 
             <span
               className="fw-bold"

@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
-import logo from "../assets/logo.png";
 import API_URL from "../api.js";
 
 export default function SpendingReports() {
@@ -174,12 +173,21 @@ export default function SpendingReports() {
             onClick={() => navigate("/Profile")}
             style={{ cursor: "pointer" }}
           >
-            <img
-              src={logo}
-              alt="SmartExpense Logo"
-              width="27"
-              className="rounded"
-            />
+            <span
+              style={{
+                width: "27px",
+                height: "27px",
+                borderRadius: "50%",
+                backgroundColor: "white",
+                color: "#84618B",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: "17px",
+              }}
+            >
+              👤
+            </span>
 
             <span
               className="fw-bold"

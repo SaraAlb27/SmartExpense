@@ -1,7 +1,6 @@
 import API_URL from "../api.js";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import logo from "../assets/logo.png";
 
 export default function MonthlyBudget() {
   const navigate = useNavigate();
@@ -13,149 +12,142 @@ export default function MonthlyBudget() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
-  const currentUser = JSON.parse(
-    localStorage.getItem("currentUser") || "null"
-  );
+  const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
 
   const today = new Date();
 
   const month =
-    today.getFullYear() +
-    "-" +
-    String(today.getMonth() + 1).padStart(2, "0");
+    today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0");
 
   const monthName = today.toLocaleString("en-US", {
     month: "long",
     year: "numeric",
   });
 
-// Get budget and expenses from MongoDB
-useEffect(() => {
-  const loadData = async () => {
-    const token = localStorage.getItem("token");
+  // Get budget and expenses from MongoDB
+  useEffect(() => {
+    const loadData = async () => {
+      const token = localStorage.getItem("token");
 
-    if (!token || !currentUser?.id) {
-      navigate("/Login");
-      return;
-    }
-
-    try {
-      setLoading(true);
-      setError("");
-
-      const [budgetResponse, expensesResponse] = await Promise.all([
-        fetch(`${API_URL}/getBudget/${month}`, {
-          headers: {
-            Authorization: "Bearer " + token,
-          },
-        }),
-
-        fetch(`${API_URL}/allExpenses`, {
-          headers: {
-            Authorization: "Bearer " + token,
-          },
-        }),
-      ]);
-
-      if (!budgetResponse.ok) {
-        throw new Error("Unable to load budget.");
+      if (!token || !currentUser?.id) {
+        navigate("/Login");
+        return;
       }
 
-      if (!expensesResponse.ok) {
-        throw new Error("Unable to load expenses.");
+      try {
+        setLoading(true);
+        setError("");
+
+        const [budgetResponse, expensesResponse] = await Promise.all([
+          fetch(`${API_URL}/getBudget/${month}`, {
+            headers: {
+              Authorization: "Bearer " + token,
+            },
+          }),
+
+          fetch(`${API_URL}/allExpenses`, {
+            headers: {
+              Authorization: "Bearer " + token,
+            },
+          }),
+        ]);
+
+        if (!budgetResponse.ok) {
+          throw new Error("Unable to load budget.");
+        }
+
+        if (!expensesResponse.ok) {
+          throw new Error("Unable to load expenses.");
+        }
+
+        const budgetData = await budgetResponse.json();
+        const expensesData = await expensesResponse.json();
+
+        if (!Array.isArray(expensesData)) {
+          throw new Error("Invalid expenses data.");
+        }
+
+        setExpenses(expensesData);
+
+        if (budgetData && budgetData.amount !== undefined) {
+          setSavedBudget(Number(budgetData.amount));
+          setBudget(Number(budgetData.amount).toFixed(3));
+        }
+      } catch (err) {
+        console.log(err);
+        setError(err.message || "Unable to load data.");
+      } finally {
+        setLoading(false);
       }
+    };
 
-      const budgetData = await budgetResponse.json();
-      const expensesData = await expensesResponse.json();
-
-      if (!Array.isArray(expensesData)) {
-        throw new Error("Invalid expenses data.");
-      }
-
-      setExpenses(expensesData);
-
-      if (budgetData && budgetData.amount !== undefined) {
-        setSavedBudget(Number(budgetData.amount));
-        setBudget(Number(budgetData.amount).toFixed(3));
-      }
-    } catch (err) {
-      console.log(err);
-      setError(err.message || "Unable to load data.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  loadData();
-}, [navigate, currentUser?.id, month]);
+    loadData();
+  }, [navigate, currentUser?.id, month]);
 
   // Expenses for current month
   const monthlyExpenses = expenses.filter(
-    (item) => item.date && item.date.slice(0, 7) === month
+    (item) => item.date && item.date.slice(0, 7) === month,
   );
 
   // Calculate total spent
   const spent = monthlyExpenses.reduce(
     (total, item) => total + Number(item.amount || 0),
-    0
+    0,
   );
 
   // Remaining budget
   const remaining = savedBudget - spent;
 
   // Percentage used
-  const percentage =
-    savedBudget > 0 ? (spent / savedBudget) * 100 : 0;
+  const percentage = savedBudget > 0 ? (spent / savedBudget) * 100 : 0;
 
   // Save budget to MongoDB
 
-const handleSave = async () => {
-  if (
-    budget.trim() === "" ||
-    !Number.isFinite(Number(budget)) ||
-    Number(budget) <= 0
-  ) {
-    alert("Please enter a valid budget!");
-    return;
-  }
-
-  const token = localStorage.getItem("token");
-
-  if (!token || !currentUser?.id) {
-    alert("Please login first.");
-    navigate("/Login");
-    return;
-  }
-
-  setSaving(true);
-
-  try {
-    const response = await fetch(`${API_URL}/saveBudget`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: "Bearer " + token,
-      },
-      body: JSON.stringify({
-        month,
-        amount: Number(budget),
-      }),
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.message || "Error saving budget.");
+  const handleSave = async () => {
+    if (
+      budget.trim() === "" ||
+      !Number.isFinite(Number(budget)) ||
+      Number(budget) <= 0
+    ) {
+      alert("Please enter a valid budget!");
+      return;
     }
 
-    setSavedBudget(Number(data.budget.amount));
-    setBudget(Number(data.budget.amount).toFixed(3));
+    const token = localStorage.getItem("token");
 
-    // Create notification
+    if (!token || !currentUser?.id) {
+      alert("Please login first.");
+      navigate("/Login");
+      return;
+    }
+
+    setSaving(true);
+
     try {
-      const notificationResponse = await fetch(
-        `${API_URL}/addNotification`,
-        {
+      const response = await fetch(`${API_URL}/saveBudget`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + token,
+        },
+        body: JSON.stringify({
+          month,
+          amount: Number(budget),
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Error saving budget.");
+      }
+
+      setSavedBudget(Number(data.budget.amount));
+      setBudget(Number(data.budget.amount).toFixed(3));
+
+      // Create notification
+      try {
+        const notificationResponse = await fetch(`${API_URL}/addNotification`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -166,27 +158,24 @@ const handleSave = async () => {
             message: `Your ${monthName} budget was set to OMR ${Number(data.budget.amount).toFixed(3)}.`,
             type: "budget",
           }),
+        });
+
+        if (!notificationResponse.ok) {
+          console.log("Could not create budget notification.");
         }
-      );
-
-      if (!notificationResponse.ok) {
-        console.log("Could not create budget notification.");
+      } catch (notificationError) {
+        console.log("Budget notification error:", notificationError);
       }
-    } catch (notificationError) {
-      console.log("Budget notification error:", notificationError);
+
+      alert("Budget Saved Successfully!");
+      navigate("/reports");
+    } catch (err) {
+      console.log(err);
+      alert(err.message || "Error saving budget.");
+    } finally {
+      setSaving(false);
     }
-
-    alert("Budget Saved Successfully!");
-    navigate("/reports");
-
-  } catch (err) {
-    console.log(err);
-    alert(err.message || "Error saving budget.");
-  } finally {
-    setSaving(false);
-  }
-};
-
+  };
 
   return (
     <div
@@ -212,12 +201,21 @@ const handleSave = async () => {
             onClick={() => navigate("/Profile")}
             style={{ cursor: "pointer" }}
           >
-            <img
-              src={logo}
-              alt="SmartExpense Logo"
-              width="27"
-              className="rounded"
-            />
+            <span
+              style={{
+                width: 27,
+                height: 27,
+                borderRadius: "50%",
+                backgroundColor: "white",
+                color: "#84618B",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: 17,
+              }}
+            >
+              👤
+            </span>
 
             <span
               className="fw-bold"
@@ -295,9 +293,7 @@ const handleSave = async () => {
           </div>
 
           <div className="d-flex justify-content-between mt-2">
-            <span>
-              {remaining < 0 ? "Over budget" : "Still available"}
-            </span>
+            <span>{remaining < 0 ? "Over budget" : "Still available"}</span>
 
             <span>
               OMR {loading || error ? "..." : Math.abs(remaining).toFixed(3)}
@@ -337,14 +333,14 @@ const handleSave = async () => {
           }}
         >
           <label
-  className="form-label mb-3"
-  style={{
-    fontFamily: "Georgia, serif",
-    fontSize: 11,
-  }}
->
-  Set Monthly Budget (OMR)
-</label>
+            className="form-label mb-3"
+            style={{
+              fontFamily: "Georgia, serif",
+              fontSize: 11,
+            }}
+          >
+            Set Monthly Budget (OMR)
+          </label>
 
           <div
             className="input-group rounded-pill overflow-hidden mx-auto"
@@ -355,18 +351,18 @@ const handleSave = async () => {
             }}
           >
             <input
-  type="text"
-  inputMode="decimal"
-  value={budget}
-  onChange={(e) => setBudget(e.target.value)}
-  className="form-control border-0 shadow-none"
-  style={{
-    backgroundColor: "#FAEFEF",
-    color: "#5D365C",
-fontFamily: "Georgia, serif",
-fontSize: 11,
-  }}
-/>
+              type="text"
+              inputMode="decimal"
+              value={budget}
+              onChange={(e) => setBudget(e.target.value)}
+              className="form-control border-0 shadow-none"
+              style={{
+                backgroundColor: "#FAEFEF",
+                color: "#5D365C",
+                fontFamily: "Georgia, serif",
+                fontSize: 11,
+              }}
+            />
 
             <span
               className="input-group-text border-0 py-0"
@@ -395,10 +391,7 @@ fontSize: 11,
 
         {/* Budget Warning */}
         {!loading && !error && savedBudget > 0 && percentage >= 85 && (
-          <div
-            className="mt-3 px-3"
-            style={{ color: "#916D96" }}
-          >
+          <div className="mt-3 px-3" style={{ color: "#916D96" }}>
             <p className="mb-0">A Budget warning</p>
 
             <p>
@@ -418,15 +411,24 @@ fontSize: 11,
             Home
           </span>
 
-          <span onClick={() => navigate("/expenses")} style={{ cursor: "pointer" }}>
+          <span
+            onClick={() => navigate("/expenses")}
+            style={{ cursor: "pointer" }}
+          >
             Expenses
           </span>
 
-          <span onClick={() => navigate("/reports")} style={{ cursor: "pointer" }}>
+          <span
+            onClick={() => navigate("/reports")}
+            style={{ cursor: "pointer" }}
+          >
             Reports
           </span>
 
-          <span onClick={() => navigate("/alerts")} style={{ cursor: "pointer" }}>
+          <span
+            onClick={() => navigate("/alerts")}
+            style={{ cursor: "pointer" }}
+          >
             Alerts
           </span>
         </div>
