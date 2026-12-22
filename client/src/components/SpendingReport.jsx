@@ -1,17 +1,22 @@
+
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import API_URL from "../api.js";
+import { useTheme } from "../ThemeContext";
 
 export default function SpendingReports() {
   const navigate = useNavigate();
+  const { darkMode } = useTheme();
 
   const currentUser = useSelector((state) => state.user.currentUser);
-
   const userId = currentUser?.id || currentUser?._id;
-  // Expenses from MongoDB through server
+
   const [expenses, setExpenses] = useState([]);
   const [error, setError] = useState("");
+
+  const mainText = darkMode ? "#FFFFFF" : "#5D365C";
+  const headingText = darkMode ? "#FFFFFF" : "#352339";
 
   // GET all expenses
   useEffect(() => {
@@ -154,9 +159,10 @@ export default function SpendingReports() {
     <div
       className="container-fluid min-vh-100 px-0 pt-2"
       style={{
-        backgroundColor: "#CFB4E7",
-        color: "#5D365C",
+        backgroundColor: darkMode ? "#241D29" : "#CFB4E7",
+        color: mainText,
         fontFamily: "Georgia, serif",
+        transition: "0.3s",
       }}
     >
       <div
@@ -192,7 +198,7 @@ export default function SpendingReports() {
             <span
               className="fw-bold"
               style={{
-                color: "#352339",
+                color: headingText,
                 fontSize: "13px",
               }}
             >
@@ -206,6 +212,7 @@ export default function SpendingReports() {
             style={{
               fontSize: "25px",
               cursor: "pointer",
+              color: mainText,
             }}
           >
             ⚙
@@ -213,7 +220,13 @@ export default function SpendingReports() {
         </div>
 
         {/* Page Title */}
-        <h2 className="text-center mt-2 mb-4" style={{ fontSize: "22px" }}>
+        <h2
+          className="text-center mt-2 mb-4"
+          style={{
+            fontSize: "22px",
+            color: mainText,
+          }}
+        >
           Spending Reports
         </h2>
 
@@ -221,7 +234,7 @@ export default function SpendingReports() {
         <div
           className="card border-0 mx-auto text-white"
           style={{
-            backgroundColor: "#5C355A",
+            backgroundColor: darkMode ? "#84618B" : "#5C355A",
             borderRadius: "14px",
             width: "100%",
             maxWidth: 350,
@@ -236,7 +249,7 @@ export default function SpendingReports() {
               className="mb-1"
               style={{
                 fontSize: "14px",
-                color: "#241528",
+                color: "#FFFFFF",
                 fontFamily: "Georgia, serif",
               }}
             >
@@ -298,7 +311,13 @@ export default function SpendingReports() {
             paddingLeft: "12px",
           }}
         >
-          <h6 className="fw-bold mb-0" style={{ fontSize: "13px" }}>
+          <h6
+            className="fw-bold mb-0"
+            style={{
+              fontSize: "13px",
+              color: mainText,
+            }}
+          >
             Expense Breakdown
           </h6>
         </div>
@@ -307,7 +326,7 @@ export default function SpendingReports() {
         <div
           className="card border-0 mx-auto"
           style={{
-            backgroundColor: "#5C355A",
+            backgroundColor: darkMode ? "#84618B" : "#5C355A",
             borderRadius: "14px",
             width: "100%",
             maxWidth: 350,
@@ -356,7 +375,9 @@ export default function SpendingReports() {
                   >
                     Spent
                   </small>
+
                   <b style={{ fontSize: "10px" }}>{spent.toFixed(3)}</b>
+
                   <small
                     style={{
                       fontSize: "8px",
@@ -364,7 +385,7 @@ export default function SpendingReports() {
                     }}
                   >
                     OMR
-                  </small>{" "}
+                  </small>
                 </div>
               </div>
             </div>
@@ -384,7 +405,6 @@ export default function SpendingReports() {
                   style={{ lineHeight: "19px" }}
                 >
                   <span>· {item.name}</span>
-
                   <span>{item.percentage.toFixed(0)}%</span>
                 </div>
               ))}
@@ -394,7 +414,13 @@ export default function SpendingReports() {
 
         {/* Server Error */}
         {error && (
-          <p className="text-center mt-2" style={{ fontSize: "12px" }}>
+          <p
+            className="text-center mt-2"
+            style={{
+              fontSize: "12px",
+              color: "#FF7777",
+            }}
+          >
             {error}
           </p>
         )}
@@ -406,7 +432,10 @@ export default function SpendingReports() {
         >
           <div
             className="d-flex justify-content-center gap-3"
-            style={{ fontSize: "12px" }}
+            style={{
+              fontSize: "12px",
+              color: mainText,
+            }}
           >
             <span
               onClick={() => navigate("/Plan")}
@@ -444,8 +473,9 @@ export default function SpendingReports() {
               onClick={() => navigate("/ThankYou")}
               className="btn rounded-circle"
               style={{
-                border: "1px solid #5D365C",
-                color: "#5D365C",
+                border: `1px solid ${mainText}`,
+                color: mainText,
+                backgroundColor: darkMode ? "#84618B" : "transparent",
                 width: "20px",
                 height: "20px",
                 padding: "0",

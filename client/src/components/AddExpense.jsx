@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import API_URL from "../api.js";
+import { useTheme } from "../ThemeContext";
+
 export default function AddExpense() {
   const navigate = useNavigate();
-
+const { darkMode } = useTheme();
   const getToday = () => {
     const today = new Date();
     return (
@@ -219,9 +221,10 @@ export default function AddExpense() {
     <div
       className="container-fluid min-vh-100 px-0 pt-2"
       style={{
-        backgroundColor: "#CFB4E7",
-        fontFamily: "Georgia, serif",
-        color: "#5C355A",
+        backgroundColor: darkMode ? "#241D29" : "#CFB4E7",
+fontFamily: "Georgia, serif",
+color: darkMode ? "#FFFFFF" : "#5C355A",
+transition: "0.3s",
       }}
     >
       <div
@@ -274,14 +277,22 @@ export default function AddExpense() {
         {/* Page Title */}
         <h2
           className="mb-0"
-          style={{ color: "#5C355A", fontSize: 22, marginLeft: 8 }}
+          style={{
+  color: darkMode ? "#FFFFFF" : "#5C355A",
+  fontSize: 22,
+  marginLeft: 8,
+}}
         >
           Add New Expense
         </h2>
 
         <p
           className="mb-2"
-          style={{ color: "#84618B", fontSize: "11px", marginLeft: "18%" }}
+          style={{
+  color: darkMode ? "#D8C2DF" : "#84618B",
+  fontSize: "11px",
+  marginLeft: "18%",
+}}
         >
           Keep a record of where your money goes.
         </p>
@@ -605,19 +616,22 @@ export default function AddExpense() {
         {/* Bottom Menu */}
         <div
           className="d-flex justify-content-center gap-3 flex-wrap mt-3 pb-3"
-          style={{ color: "#5C355A", fontSize: 11 }}
+          style={{
+  color: darkMode ? "#FFFFFF" : "#5C355A",
+  fontSize: 11,
+}}
         >
-          <Link to="/Home" style={{ color: "#5C355A", textDecoration: "none" }}>
+          <Link to="/Home" style={{ color: darkMode ? "#FFFFFF" : "#5C355A", textDecoration: "none" }}>
             Home
           </Link>
 
-          <Link to="/Plan" style={{ color: "#5C355A", textDecoration: "none" }}>
+          <Link to="/Plan" style={{ color: darkMode ? "#FFFFFF" : "#5C355A", textDecoration: "none" }}>
             Budget
           </Link>
 
           <Link
             to="/MyExpenses"
-            style={{ color: "#5C355A", textDecoration: "none" }}
+            style={{ color: darkMode ? "#FFFFFF" : "#5C355A", textDecoration: "none" }}
           >
             My Expenses
           </Link>

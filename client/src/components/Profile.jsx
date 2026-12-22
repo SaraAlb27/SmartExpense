@@ -1,12 +1,15 @@
+
 import API_URL from "../api.js";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { updateUser, logout } from "../features/userSlice";
+import { useTheme } from "../ThemeContext";
 
 export default function Profile() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const { darkMode } = useTheme();
 
   const currentUser = useSelector(
     (state) => state.user.currentUser
@@ -137,10 +140,10 @@ export default function Profile() {
             Authorization: "Bearer " + token,
           },
           body: JSON.stringify({
-  name: profile.name.trim(),
-  profileImage,
-  ...(newPassword ? { password: newPassword } : {}),
-}),
+            name: profile.name.trim(),
+            profileImage,
+            ...(newPassword ? { password: newPassword } : {}),
+          }),
         }
       );
 
@@ -179,34 +182,38 @@ export default function Profile() {
 
   const pageStyle = {
     minHeight: "100vh",
-    background: "#F8F3FA",
+    background: darkMode ? "#241D29" : "#F8F3FA",
     padding: "35px 20px",
     fontFamily: "Arial, sans-serif",
-    color: "#392A40",
+    color: darkMode ? "#FFFFFF" : "#392A40",
+    transition: "background 0.3s, color 0.3s",
   };
 
   const cardStyle = {
     maxWidth: "550px",
     margin: "30px auto",
-    background: "white",
+    background: darkMode ? "#382D40" : "white",
+    color: darkMode ? "#FFFFFF" : "#392A40",
     padding: "30px",
     borderRadius: "18px",
-    boxShadow: "0 4px 15px #00000010",
+    boxShadow: "0 4px 15px #00000020",
   };
 
   const inputStyle = {
-  width: "100%",
-  padding: "13px",
-  margin: "8px 0 20px",
-  border: "1px solid #D8C9DD",
-  borderRadius: "9px",
-  boxSizing: "border-box",
-  fontFamily: "Georgia, serif",
-  fontSize: "14px",
-};
+    width: "100%",
+    padding: "13px",
+    margin: "8px 0 20px",
+    border: `1px solid ${darkMode ? "#84618B" : "#D8C9DD"}`,
+    borderRadius: "9px",
+    boxSizing: "border-box",
+    fontFamily: "Georgia, serif",
+    fontSize: "14px",
+    background: darkMode ? "#241D29" : "#FFFFFF",
+    color: darkMode ? "#FFFFFF" : "#392A40",
+  };
 
   const errorStyle = {
-    color: "#D32F2F",
+    color: "#FF7777",
     fontSize: "13px",
     marginTop: "-15px",
     marginBottom: "15px",
@@ -223,7 +230,6 @@ export default function Profile() {
 
   return (
     <div style={pageStyle}>
-
       <div style={{ maxWidth: "550px", margin: "auto" }}>
         <button
           onClick={() => navigate("/Home")}
@@ -244,9 +250,7 @@ export default function Profile() {
       </div>
 
       <div style={cardStyle}>
-
         <div style={{ textAlign: "center", marginBottom: "25px" }}>
-
           <label htmlFor="profileImage" style={{ cursor: "pointer" }}>
             {profileImage ? (
               <img
@@ -266,8 +270,8 @@ export default function Profile() {
                   width: "110px",
                   height: "110px",
                   borderRadius: "50%",
-                  background: "#D8BFD8",
-                  color: "#684574",
+                  background: darkMode ? "#84618B" : "#D8BFD8",
+                  color: "white",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -292,7 +296,7 @@ export default function Profile() {
 
           <p
             style={{
-              color: "#80558C",
+              color: darkMode ? "#D9B8E8" : "#80558C",
               cursor: "pointer",
               marginTop: "10px",
               fontSize: "14px",
@@ -309,7 +313,6 @@ export default function Profile() {
         </div>
 
         <form onSubmit={handleSave}>
-
           <label>Full Name</label>
           <input
             style={inputStyle}
@@ -323,21 +326,20 @@ export default function Profile() {
           )}
 
           <label>Email Address</label>
-<input
-  style={{
-  ...inputStyle,
-  background: "#F2EFF3",
-  cursor: "not-allowed",
-  fontFamily: "Georgia, serif",
-  fontSize: "14px",
-}}
-  name="email"
-  type="email"
-  value={profile.email}
-  readOnly
-  placeholder="Your registered email"
-/>
-          
+          <input
+            style={{
+              ...inputStyle,
+              background: darkMode ? "#514357" : "#F2EFF3",
+              color: darkMode ? "#D9D0DF" : "#392A40",
+              cursor: "not-allowed",
+            }}
+            name="email"
+            type="email"
+            value={profile.email}
+            readOnly
+            placeholder="Your registered email"
+          />
+
           <h4 style={{ marginTop: "10px", marginBottom: "15px" }}>
             Change Password
           </h4>
@@ -415,7 +417,6 @@ export default function Profile() {
               Log Out
             </button>
           </div>
-
         </form>
       </div>
     </div>

@@ -1,9 +1,12 @@
+
 import API_URL from "../api.js";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTheme } from "../ThemeContext";
 
 export default function MonthlyBudget() {
   const navigate = useNavigate();
+  const { darkMode } = useTheme();
 
   const [budget, setBudget] = useState("300.000");
   const [savedBudget, setSavedBudget] = useState(300);
@@ -24,7 +27,17 @@ export default function MonthlyBudget() {
     year: "numeric",
   });
 
-  // Get budget and expenses from MongoDB
+  const mainText = darkMode ? "#FFFFFF" : "#5D365C";
+  const headingText = darkMode ? "#FFFFFF" : "#352339";
+  const warningText = darkMode ? "#D9B8E8" : "#916D96";
+
+  const inputStyle = {
+    backgroundColor: "#FAEFEF",
+    color: "#5D365C",
+    fontFamily: "Georgia, serif",
+    fontSize: 11,
+  };
+
   useEffect(() => {
     const loadData = async () => {
       const token = localStorage.getItem("token");
@@ -84,24 +97,17 @@ export default function MonthlyBudget() {
     loadData();
   }, [navigate, currentUser?.id, month]);
 
-  // Expenses for current month
   const monthlyExpenses = expenses.filter(
     (item) => item.date && item.date.slice(0, 7) === month,
   );
 
-  // Calculate total spent
   const spent = monthlyExpenses.reduce(
     (total, item) => total + Number(item.amount || 0),
     0,
   );
 
-  // Remaining budget
   const remaining = savedBudget - spent;
-
-  // Percentage used
   const percentage = savedBudget > 0 ? (spent / savedBudget) * 100 : 0;
-
-  // Save budget to MongoDB
 
   const handleSave = async () => {
     if (
@@ -145,7 +151,6 @@ export default function MonthlyBudget() {
       setSavedBudget(Number(data.budget.amount));
       setBudget(Number(data.budget.amount).toFixed(3));
 
-      // Create notification
       try {
         const notificationResponse = await fetch(`${API_URL}/addNotification`, {
           method: "POST",
@@ -181,9 +186,10 @@ export default function MonthlyBudget() {
     <div
       className="container-fluid min-vh-100 px-0 pt-2"
       style={{
-        backgroundColor: "#CFB4E7",
-        color: "#5D365C",
+        backgroundColor: darkMode ? "#241D29" : "#CFB4E7",
+        color: mainText,
         fontFamily: "Georgia, serif",
+        transition: "0.3s",
       }}
     >
       <div
@@ -220,7 +226,7 @@ export default function MonthlyBudget() {
             <span
               className="fw-bold"
               style={{
-                color: "#352339",
+                color: headingText,
                 fontSize: "13px",
               }}
             >
@@ -233,7 +239,7 @@ export default function MonthlyBudget() {
             style={{
               fontSize: "22px",
               cursor: "pointer",
-              color: "#5D3A66",
+              color: mainText,
             }}
           >
             ⚙
@@ -241,7 +247,13 @@ export default function MonthlyBudget() {
         </div>
 
         {/* Page Title */}
-        <h3 className="text-center mb-2" style={{ fontSize: 22 }}>
+        <h3
+          className="text-center mb-2"
+          style={{
+            color: mainText,
+            fontSize: 22,
+          }}
+        >
           Monthly Budget
         </h3>
 
@@ -294,7 +306,6 @@ export default function MonthlyBudget() {
 
           <div className="d-flex justify-content-between mt-2">
             <span>{remaining < 0 ? "Over budget" : "Still available"}</span>
-
             <span>
               OMR {loading || error ? "..." : Math.abs(remaining).toFixed(3)}
             </span>
@@ -316,7 +327,11 @@ export default function MonthlyBudget() {
         {/* Update Budget */}
         <h6
           className="mb-2 fw-bold"
-          style={{ paddingLeft: "9%", fontSize: 12 }}
+          style={{
+            paddingLeft: "9%",
+            fontSize: 12,
+            color: mainText,
+          }}
         >
           Update Your Budget
         </h6>
@@ -356,12 +371,7 @@ export default function MonthlyBudget() {
               value={budget}
               onChange={(e) => setBudget(e.target.value)}
               className="form-control border-0 shadow-none"
-              style={{
-                backgroundColor: "#FAEFEF",
-                color: "#5D365C",
-                fontFamily: "Georgia, serif",
-                fontSize: 11,
-              }}
+              style={inputStyle}
             />
 
             <span
@@ -379,9 +389,10 @@ export default function MonthlyBudget() {
             type="button"
             onClick={handleSave}
             disabled={saving || loading}
-            className="btn mt-1 p-0 text-white border-0"
+            className="btn mt-1 p-0 border-0"
             style={{
               backgroundColor: "transparent",
+              color: "#FFFFFF",
               fontFamily: "Georgia, serif",
             }}
           >
@@ -391,9 +402,11 @@ export default function MonthlyBudget() {
 
         {/* Budget Warning */}
         {!loading && !error && savedBudget > 0 && percentage >= 85 && (
-          <div className="mt-3 px-3" style={{ color: "#916D96" }}>
+          <div
+            className="mt-3 px-3"
+            style={{ color: warningText }}
+          >
             <p className="mb-0">A Budget warning</p>
-
             <p>
               {remaining < 0
                 ? "You have exceeded your monthly budget."
@@ -405,7 +418,10 @@ export default function MonthlyBudget() {
         {/* Bottom Navigation */}
         <div
           className="d-flex justify-content-center gap-3 mt-auto pt-3 pb-3"
-          style={{ fontSize: 11 }}
+          style={{
+            fontSize: 11,
+            color: mainText,
+          }}
         >
           <span onClick={() => navigate("/Plan")} style={{ cursor: "pointer" }}>
             Home

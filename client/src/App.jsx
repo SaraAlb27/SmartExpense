@@ -18,7 +18,7 @@ import Setting from "./components/setting";
 import Profile from "./components/Profile";
 import Admin from "./components/Admin";
 import ThankYou from "./components/ThankYou";
-
+import { ThemeProvider } from "./ThemeContext";
 import { useSelector } from "react-redux";
 function AdminRoute({ children }) {
   const currentUser = useSelector((state) => state.user.currentUser);
@@ -36,7 +36,8 @@ function AdminRoute({ children }) {
 
 function App() {
   return (
-    <BrowserRouter>
+    <ThemeProvider>
+      <BrowserRouter>
       <Routes>
         {/* Welcome Page */}
         <Route path="/" element={<Welcome />} />
@@ -89,7 +90,8 @@ function App() {
         {/* Thank You Page */}
         <Route path="/ThankYou" element={<ThankYou />} />
       </Routes>
-    </BrowserRouter>
+          </BrowserRouter>
+    </ThemeProvider>
   );
 }
 

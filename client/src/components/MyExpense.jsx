@@ -1,10 +1,14 @@
+
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import API_URL from "../api.js";
+import { useTheme } from "../ThemeContext";
 
 export default function MyExpenses() {
   const navigate = useNavigate();
   const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+  const { darkMode } = useTheme();
+
   const [expenses, setExpenses] = useState([]);
   const [category, setCategory] = useState("All");
   const [selectedId, setSelectedId] = useState(null);
@@ -56,6 +60,7 @@ export default function MyExpenses() {
       setLoading(false);
     }
   };
+
   useEffect(() => {
     fetchExpenses();
   }, []);
@@ -212,15 +217,21 @@ export default function MyExpenses() {
     border: "1px solid #84618B",
     fontFamily: "Georgia, serif",
     fontSize: 11,
+    backgroundColor: darkMode ? "#33283A" : "#FFFFFF",
+    color: darkMode ? "#FFFFFF" : "#352339",
   };
+
+  const pageTextColor = darkMode ? "#FFFFFF" : "#5D365C";
+  const headingColor = darkMode ? "#FFFFFF" : "#352339";
 
   return (
     <div
       className="container-fluid min-vh-100 p-0"
       style={{
-        backgroundColor: "#CFB4E7",
-        color: "#5D365C",
+        backgroundColor: darkMode ? "#241D29" : "#CFB4E7",
+        color: pageTextColor,
         fontFamily: "Georgia, serif",
+        transition: "0.3s",
       }}
     >
       <div
@@ -252,7 +263,7 @@ export default function MyExpenses() {
               className="fw-bold"
               style={{
                 fontSize: "12px",
-                color: "#352339",
+                color: headingColor,
                 fontVariant: "small-caps",
               }}
             >
@@ -262,7 +273,11 @@ export default function MyExpenses() {
 
           <span
             onClick={() => navigate("/Setting")}
-            style={{ fontSize: "24px", cursor: "pointer" }}
+            style={{
+              fontSize: "24px",
+              cursor: "pointer",
+              color: pageTextColor,
+            }}
           >
             ⚙
           </span>
@@ -271,7 +286,11 @@ export default function MyExpenses() {
         {/* Page Title */}
         <h4
           className="text-center mb-3"
-          style={{ fontSize: "22px", marginTop: -5 }}
+          style={{
+            color: pageTextColor,
+            fontSize: "22px",
+            marginTop: -5,
+          }}
         >
           My Expenses
         </h4>
@@ -290,7 +309,7 @@ export default function MyExpenses() {
               onClick={() => setCategory(item)}
               className="btn btn-sm border-0 rounded-0 p-0"
               style={{
-                color: "#352339",
+                color: pageTextColor,
                 fontSize: "12px",
                 fontFamily: "Georgia, serif",
                 textDecoration: category === item ? "underline" : "none",
@@ -313,7 +332,12 @@ export default function MyExpenses() {
             minHeight: 58,
           }}
         >
-          <small style={{ color: "#352339", fontSize: "12px" }}>
+          <small
+            style={{
+              color: darkMode ? "#FFFFFF" : "#352339",
+              fontSize: "12px",
+            }}
+          >
             {monthName}
           </small>
 
@@ -333,7 +357,7 @@ export default function MyExpenses() {
         >
           <span
             className="fw-bold"
-            style={{ fontSize: "15px", color: "#352339" }}
+            style={{ fontSize: "15px", color: headingColor }}
           >
             Recent Transactions
           </span>
@@ -344,7 +368,7 @@ export default function MyExpenses() {
             style={{
               cursor: "pointer",
               fontSize: "14px",
-              color: "#352339",
+              color: headingColor,
             }}
           >
             Filter ➲
@@ -360,6 +384,8 @@ export default function MyExpenses() {
               maxWidth: 350,
               fontFamily: "Georgia, serif",
               fontSize: 11,
+              backgroundColor: darkMode ? "#33283A" : "#FFFFFF",
+              color: darkMode ? "#FFFFFF" : "#352339",
             }}
             value={category}
             onChange={(e) => {
@@ -427,6 +453,7 @@ export default function MyExpenses() {
 
                   <span>-{Number(item.amount).toFixed(3)}</span>
                 </div>
+
                 {/* Expense Location */}
                 {selectedId === item._id && (
                   <div
@@ -472,6 +499,7 @@ export default function MyExpenses() {
                     )}
                   </div>
                 )}
+
                 {/* Edit and Delete Buttons */}
                 {selectedId === item._id && editingId !== item._id && (
                   <div className="d-flex justify-content-end gap-2 mb-2">
@@ -612,7 +640,7 @@ export default function MyExpenses() {
           <p
             className="text-center mt-auto mb-0 pt-3"
             style={{
-              color: "#5D365C",
+              color: darkMode ? "#FFFFFF" : "#5D365C",
               fontSize: "12px",
             }}
           >
@@ -628,7 +656,7 @@ export default function MyExpenses() {
           <Link
             to="/Plan"
             className="text-decoration-none"
-            style={{ color: "#5D365C" }}
+            style={{ color: pageTextColor }}
           >
             Home
           </Link>
@@ -636,7 +664,7 @@ export default function MyExpenses() {
           <Link
             to="/MonthlyBudget"
             className="text-decoration-none"
-            style={{ color: "#5D365C" }}
+            style={{ color: pageTextColor }}
           >
             Budget
           </Link>
@@ -644,7 +672,7 @@ export default function MyExpenses() {
           <Link
             to="/reports"
             className="text-decoration-none"
-            style={{ color: "#5D365C" }}
+            style={{ color: pageTextColor }}
           >
             Reports
           </Link>
@@ -652,7 +680,7 @@ export default function MyExpenses() {
           <Link
             to="/Notification"
             className="text-decoration-none"
-            style={{ color: "#5D365C" }}
+            style={{ color: pageTextColor }}
           >
             Alerts
           </Link>
@@ -663,8 +691,8 @@ export default function MyExpenses() {
               onClick={() => navigate("/MonthlyBudget")}
               className="btn rounded-circle"
               style={{
-                border: "1px solid #5D365C",
-                color: "#5D365C",
+                border: `1px solid ${pageTextColor}`,
+                color: pageTextColor,
                 width: "20px",
                 height: "20px",
                 padding: "0",

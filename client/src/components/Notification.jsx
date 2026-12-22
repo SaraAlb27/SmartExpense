@@ -1,20 +1,24 @@
+
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import API_URL from "../api.js";
+import { useTheme } from "../ThemeContext";
 
 export default function Notifications() {
   const navigate = useNavigate();
+  const { darkMode } = useTheme();
 
   const currentUser = useSelector((state) => state.user.currentUser);
-
   const userId = currentUser?.id || currentUser?._id;
 
   const [notifications, setNotifications] = useState([]);
   const [error, setError] = useState("");
 
-  // Get notifications from MongoDB
+  const mainText = darkMode ? "#FFFFFF" : "#5D365C";
+  const headingText = darkMode ? "#FFFFFF" : "#352339";
 
+  // Get notifications from MongoDB
   useEffect(() => {
     const loadNotifications = async () => {
       const token = localStorage.getItem("token");
@@ -51,8 +55,6 @@ export default function Notifications() {
 
     loadNotifications();
   }, [userId, navigate]);
-
-  // Mark all notifications as read
 
   // Mark all notifications as read
   const markAllAsRead = async () => {
@@ -108,8 +110,9 @@ export default function Notifications() {
       key={item._id}
       className="card border-0 rounded-3 text-white px-3 py-2 mb-3"
       style={{
-        backgroundColor: "#5C355A",
+        backgroundColor: darkMode ? "#84618B" : "#5C355A",
         opacity: item.isRead ? 0.65 : 1,
+        transition: "0.3s",
       }}
     >
       <div
@@ -146,15 +149,17 @@ export default function Notifications() {
     <div
       className="container-fluid min-vh-100 p-0"
       style={{
-        backgroundColor: "#CFB4E7",
-        color: "#5D365C",
+        backgroundColor: darkMode ? "#241D29" : "#CFB4E7",
+        color: mainText,
         fontFamily: "Georgia, serif",
+        transition: "0.3s",
       }}
     >
       <div
         className="container d-flex flex-column py-2 expense-screen"
         style={{ maxWidth: 420, minHeight: 520 }}
       >
+        {/* Logo and Settings */}
         <div className="d-flex justify-content-between align-items-center mb-2">
           <div
             className="d-flex align-items-center gap-2"
@@ -180,7 +185,7 @@ export default function Notifications() {
             <span
               className="fw-bold"
               style={{
-                color: "#352339",
+                color: headingText,
                 fontSize: "13px",
               }}
             >
@@ -190,27 +195,46 @@ export default function Notifications() {
 
           <span
             onClick={() => navigate("/Setting")}
-            style={{ fontSize: "24px", cursor: "pointer" }}
+            style={{
+              fontSize: "24px",
+              cursor: "pointer",
+              color: mainText,
+            }}
           >
             ⚙
           </span>
         </div>
 
-        <h4 className="text-center mb-2" style={{ fontSize: "23px" }}>
+        {/* Page Title */}
+        <h4
+          className="text-center mb-2"
+          style={{
+            fontSize: "23px",
+            color: mainText,
+          }}
+        >
           Notifications
         </h4>
 
         <div className="mx-auto" style={{ width: "90%", maxWidth: 350 }}>
+          {/* Today */}
           <div
             className="d-flex justify-content-between px-3 mb-1"
             style={{
-              color: "#352339",
+              color: headingText,
               fontSize: "14px",
             }}
           >
             <span>Today</span>
 
-            <span onClick={markAllAsRead} style={{ cursor: "pointer" }}>
+            <span
+              onClick={markAllAsRead}
+              style={{
+                cursor: "pointer",
+                color: darkMode ? "#D9B8E8" : "#5D365C",
+                textDecoration: "underline",
+              }}
+            >
               Mark all as read
             </span>
           </div>
@@ -218,15 +242,18 @@ export default function Notifications() {
           {error && <p className="text-danger text-center">{error}</p>}
 
           {todayNotifications.length === 0 && !error && (
-            <p className="text-center">No notifications today.</p>
+            <p className="text-center" style={{ color: mainText }}>
+              No notifications today.
+            </p>
           )}
 
           {todayNotifications.map(renderNotification)}
 
+          {/* Earlier */}
           <p
             className="mt-4 mb-2 px-3"
             style={{
-              color: "#352339",
+              color: headingText,
               fontSize: "14px",
             }}
           >
@@ -234,15 +261,21 @@ export default function Notifications() {
           </p>
 
           {earlierNotifications.length === 0 && !error && (
-            <p className="text-center">No earlier notifications.</p>
+            <p className="text-center" style={{ color: mainText }}>
+              No earlier notifications.
+            </p>
           )}
 
           {earlierNotifications.map(renderNotification)}
         </div>
 
+        {/* Bottom Navigation */}
         <div
           className="d-flex justify-content-center gap-3 mt-auto pt-3 pb-2"
-          style={{ fontSize: "12px" }}
+          style={{
+            fontSize: "12px",
+            color: mainText,
+          }}
         >
           <span onClick={() => navigate("/Plan")} style={{ cursor: "pointer" }}>
             Home

@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useTheme } from "../ThemeContext";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { logout } from "../features/userSlice";
+import { useState } from "react";
 
 export default function Setting() {
   const navigate = useNavigate();
@@ -11,8 +12,32 @@ export default function Setting() {
     dispatch(logout());
     navigate("/Login");
   };
-  const [darkMode, setDarkMode] = useState(false);
+  const { darkMode, toggleTheme } = useTheme();
+  const [country, setCountry] = useState(
+    () => localStorage.getItem("selectedCountry") || "OM",
+  );
 
+  const handleCountryChange = (e) => {
+    const selectedCountry = e.target.value;
+    setCountry(selectedCountry);
+    localStorage.setItem("selectedCountry", selectedCountry);
+  };
+
+  const countries = [
+    { code: "OM", name: "Oman" },
+    { code: "AE", name: "UAE" },
+    { code: "SA", name: "Saudi Arabia" },
+    { code: "QA", name: "Qatar" },
+    { code: "KW", name: "Kuwait" },
+    { code: "BH", name: "Bahrain" },
+    { code: "US", name: "USA" },
+    { code: "GB", name: "UK" },
+    { code: "IN", name: "India" },
+    { code: "EG", name: "Egypt" },
+    { code: "FR", name: "France" },
+    { code: "DE", name: "Germany" },
+    { code: "JP", name: "Japan" },
+  ];
   return (
     <div
       style={{
@@ -85,7 +110,7 @@ export default function Setting() {
 
             <div className="d-flex">
               <button
-                onClick={() => setDarkMode(true)}
+                onClick={() => toggleTheme(true)}
                 style={{
                   backgroundColor: "#5C355A",
                   border: "none",
@@ -98,7 +123,7 @@ export default function Setting() {
               </button>
 
               <button
-                onClick={() => setDarkMode(false)}
+                onClick={() => toggleTheme(false)}
                 style={{
                   backgroundColor: !darkMode ? "#ddd" : "#eee",
                   border: "none",
@@ -115,10 +140,33 @@ export default function Setting() {
           {/* Country */}
           <div
             className="d-flex justify-content-between align-items-center"
-            style={{ padding: "17px 35px", borderBottom: "1px solid #ccc" }}
+            style={{
+              padding: "12px 18px 12px 35px",
+              borderBottom: "1px solid #ccc",
+            }}
           >
             <span>Country</span>
-            <span>OM</span>
+
+            <select
+              value={country}
+              onChange={handleCountryChange}
+              style={{
+                width: "125px",
+                padding: "5px",
+                borderRadius: "5px",
+                border: "1px solid #B99BC5",
+                backgroundColor: darkMode ? "#514357" : "white",
+                color: darkMode ? "white" : "#5D365C",
+                fontFamily: "Georgia, serif",
+                fontSize: "9px",
+              }}
+            >
+              {countries.map((item) => (
+                <option key={item.code} value={item.code}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
           </div>
 
           {/* Saved Expenses */}

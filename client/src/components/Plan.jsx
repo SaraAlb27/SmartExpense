@@ -2,10 +2,11 @@ import API_URL from "../api.js";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
+import { useTheme } from "../ThemeContext";
 
 export default function Plan() {
   const navigate = useNavigate();
-
+  const { darkMode } = useTheme();
   const currentUser = useSelector((state) => state.user.currentUser);
 
   const [budget, setBudget] = useState(0);
@@ -109,9 +110,10 @@ export default function Plan() {
     <div
       className="container-fluid min-vh-100 px-0 pt-3"
       style={{
-        backgroundColor: "#CFB4E7",
-        color: "#5D365C",
+        backgroundColor: darkMode ? "#241D29" : "#CFB4E7",
+        color: darkMode ? "#FFFFFF" : "#5D365C",
         fontFamily: "Georgia, serif",
+        transition: "0.3s",
       }}
     >
       <div
@@ -145,7 +147,7 @@ export default function Plan() {
               className="fw-bold"
               style={{
                 fontSize: "13px",
-                color: "#352339",
+                color: darkMode ? "#FFFFFF" : "#352339",
               }}
             >
               SMARTEXPENSE
@@ -264,8 +266,9 @@ export default function Plan() {
               onClick={() => navigate("/add-expense")}
               className="btn border-0 d-flex flex-column justify-content-center align-items-center"
               style={{
-                backgroundColor: "#FAEFEF",
-                color: "#5D365C",
+                background: darkMode ? "#84618B" : "#FFFFFF",
+                color: darkMode ? "#FFFFFF" : "#5D365C",
+                border: "1px solid #84618B",
                 width: "84px",
                 fontFamily: "Georgia, serif",
                 minHeight: 42,
@@ -291,8 +294,9 @@ export default function Plan() {
               onClick={() => navigate("/reports")}
               className="btn border-0 d-flex flex-column justify-content-center align-items-center"
               style={{
-                backgroundColor: "#FAEFEF",
-                color: "#5D365C",
+                background: darkMode ? "#84618B" : "#FFFFFF",
+                color: darkMode ? "#FFFFFF" : "#5D365C",
+                border: "1px solid #84618B",
                 width: "84px",
                 fontFamily: "Georgia, serif",
                 minHeight: 42,
