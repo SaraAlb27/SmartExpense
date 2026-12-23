@@ -1,4 +1,3 @@
-
 import express from "express";
 import cors from "cors";
 import "dotenv/config";
@@ -89,6 +88,20 @@ if (!req.user || req.user.role !== "admin") {
 
     next();
 };
+
+// ==============================
+// Find Duplicate Expense
+// Same user, name, amount, category and date
+// ==============================
+
+const findDuplicateExpense = ({ userId, expenseName, amount, category, date }) =>
+    Expense.findOne({
+        userId,
+        expenseName: expenseName.trim(),
+        amount,
+        category,
+        date
+    }).collation({ locale: "en", strength: 2 }); // Ignore capital letters
 
 // ==============================
 // GET - Test Admin Protection
@@ -411,6 +424,21 @@ app.post(
             if (!userExists) {
                 return res.status(404).json({
                     message: "User not found."
+                });
+            }
+
+            // Do not save the same expense twice
+            const duplicate = await findDuplicateExpense({
+                userId,
+                expenseName,
+                amount: expenseAmount,
+                category,
+                date
+            });
+
+            if (duplicate) {
+                return res.status(409).json({
+                    message: "This expense already exists."
                 });
             }
 
@@ -1032,6 +1060,21 @@ app.post("/addExpense", authenticateToken, async (req, res) => {
 
         // Get logged-in user ID from JWT
         const userId = req.user._id;
+
+        // Do not save the same expense twice
+        const duplicate = await findDuplicateExpense({
+            userId,
+            expenseName,
+            amount: expenseAmount,
+            category,
+            date
+        });
+
+        if (duplicate) {
+            return res.status(409).json({
+                message: "This expense already exists."
+            });
+        }
 
         // Save expense with optional location
         const newExpense = await Expense.create({

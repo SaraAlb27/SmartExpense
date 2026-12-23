@@ -125,6 +125,36 @@ const { darkMode } = useTheme();
     return Object.keys(newErrors).length === 0;
   };
 
+// Check whether an identical expense already exists
+const checkDuplicateExpense = async (token, newExpense) => {
+  try {
+    const response = await fetch(`${API_URL}/myExpenses`, {
+      method: "GET",
+      headers: {
+        Authorization: "Bearer " + token,
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error("Could not check existing expenses.");
+    }
+
+    const expenses = await response.json();
+
+    return expenses.some((expense) =>
+      expense.expenseName.trim().toLowerCase() ===
+        newExpense.expenseName.trim().toLowerCase() &&
+      Number(expense.amount) === Number(newExpense.amount) &&
+      expense.category === newExpense.category &&
+      expense.date.slice(0, 10) === newExpense.date
+    );
+
+  } catch (error) {
+    console.error("Duplicate check error:", error);
+    throw error;
+  }
+};
+
   // Save Expense
   const handleSave = async (e) => {
     e.preventDefault();
@@ -170,6 +200,14 @@ const { darkMode } = useTheme();
     };
 
     try {
+      // Stop here if the same expense is already saved
+      const isDuplicate = await checkDuplicateExpense(token, newExpense);
+
+      if (isDuplicate) {
+        setErrors({ duplicate: "This expense already exists." });
+        return;
+      }
+
       const response = await fetch(`${API_URL}/addExpense`, {
         method: "POST",
         headers: {
@@ -180,6 +218,12 @@ const { darkMode } = useTheme();
       });
 
       const responseText = await response.text();
+
+      // The backend also checks for duplicates and answers with 409
+      if (response.status === 409) {
+        setErrors({ duplicate: "This expense already exists." });
+        return;
+      }
 
       if (!response.ok) {
         throw new Error(responseText || "Failed to save expense.");
@@ -333,7 +377,7 @@ transition: "0.3s",
                   value={amount}
                   onChange={(e) => {
                     setAmount(e.target.value);
-                    setErrors({ ...errors, amount: "" });
+                    setErrors({ ...errors, amount: "", duplicate: "" });
                   }}
                   className="form-control bg-transparent border-0 text-white fw-bold p-0"
                   style={{ width: 82, fontSize: 21 }}
@@ -365,7 +409,7 @@ transition: "0.3s",
                 value={expenseName}
                 onChange={(e) => {
                   setExpenseName(e.target.value);
-                  setErrors({ ...errors, expenseName: "" });
+                  setErrors({ ...errors, expenseName: "", duplicate: "" });
                 }}
                 className="form-control rounded-pill border-0 text-white text-center mx-auto py-0"
                 style={{
@@ -399,7 +443,7 @@ transition: "0.3s",
                 value={category}
                 onChange={(e) => {
                   setCategory(e.target.value);
-                  setErrors({ ...errors, category: "" });
+                  setErrors({ ...errors, category: "", duplicate: "" });
                 }}
                 className="form-select rounded-pill border-0 text-white text-center mx-auto py-0"
                 style={{
@@ -441,7 +485,7 @@ transition: "0.3s",
                 max={getToday()}
                 onChange={(e) => {
                   setDate(e.target.value);
-                  setErrors({ ...errors, date: "" });
+                  setErrors({ ...errors, date: "", duplicate: "" });
                 }}
                 className="form-control rounded-pill border-0 text-white text-center mx-auto py-0"
                 style={{
@@ -598,6 +642,21 @@ transition: "0.3s",
                 </>
               )}
             </div>
+
+            {/* Duplicate message */}
+            {errors.duplicate && (
+              <p
+                role="alert"
+                style={{
+                  color: "#FFE0E0",
+                  textAlign: "center",
+                  fontSize: 12,
+                  fontWeight: "bold",
+                }}
+              >
+                {errors.duplicate}
+              </p>
+            )}
 
             {/* Save Expense */}
             <div className="text-end">
